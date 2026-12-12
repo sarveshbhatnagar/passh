@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Passh</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body { font: 14px/1.5 system-ui, sans-serif; margin: 0; padding: 20px; min-width: 320px; max-width: 520px; color: #111; }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      p { margin: 4px 0 12px; color: #444; }
+      label { display: block; font-weight: 600; margin-top: 12px; }
+      input { width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; border: 1px solid #bbb; border-radius: 6px; font: inherit; }
+      button { margin-top: 14px; padding: 8px 14px; border: 0; border-radius: 6px; background: #111; color: #fff; font: inherit; cursor: pointer; }
+      button.secondary { background: #eee; color: #111; }
+      #status { margin-top: 14px; padding: 10px; border-radius: 6px; background: #f3f3f3; }
+      .ok { color: #116329; }
+      .err { color: #a40e26; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #111; color: #eee; }
+        p { color: #aaa; }
+        input { background: #1c1c1c; color: #eee; border-color: #444; }
+        button { background: #eee; color: #111; }
+        button.secondary { background: #333; color: #eee; }
+        #status { background: #1c1c1c; }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Passh</h1>
+    <p>Lets your agent sign in without seeing passwords. Get a pairing code from the Logins page in Aurkyon.</p>
+
+    <div id="status">Loading…</div>
+
+    <form id="pair">
+      <label for="vaultUrl">Vault URL</label>
+      <input id="vaultUrl" name="vaultUrl" type="url" required />
+      <label for="code">Pairing code</label>
+      <input id="code" name="code" autocomplete="off" spellcheck="false" required />
+      <label for="label">Name for this browser</label>
+      <input id="label" name="label" maxlength="80" placeholder="Agent browser" />
+      <button type="submit">Pair this browser</button>
+    </form>
+
+    <button id="unpair" class="secondary" hidden>Unpair this browser</button>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

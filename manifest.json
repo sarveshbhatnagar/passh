@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Passh",
+  "version": "0.1.0",
+  "description": "Lets your AI agent sign in to websites through Aurkyon without ever seeing the password. You approve each use.",
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Passh",
+    "default_popup": "src/options.html"
+  }
+}

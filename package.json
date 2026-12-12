@@ -1,0 +1,20 @@
+{
+  "name": "passh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Passh: the Aurkyon Logins browser extension (Manifest V3). Load unpacked; no build step.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "check": "node scripts/check-manifest.mjs",
+    "zip": "node scripts/zip.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1",
+    "vitest": "^3.2.4"
+  },
+  "license": "MIT"
+}
